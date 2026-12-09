@@ -1,21 +1,17 @@
-# 🏥 Hospital-HIS-SQL-Practice
-**Mô phỏng Thiết kế Cơ sở dữ liệu & Thực hành Truy vấn SQL Nghiệp vụ Bệnh viện (HIS - LIS - EMR - PACS)**
+# Hospital-HIS-SQL-Practice
 
-## 1. Mục tiêu dự án
-Dự án thực hành nhằm rèn luyện tư duy phân tích dữ liệu y tế và kỹ năng viết câu lệnh SQL phục vụ công tác **Triển khai, Vận hành và Xử lý sự cố phần mềm Bệnh viện**.
+Repo lưu lại các bài tập tự thực hành thiết kế bảng và viết truy vấn SQL mô phỏng nghiệp vụ quản lý bệnh viện (HIS - LIS - EMR - PACS) để chuẩn bị cho kỳ thực tập vị trí Triển khai phần mềm.
 
-## 2. Luồng dữ liệu nghiệp vụ mô phỏng
-`Tiếp đón bệnh nhân (HIS)` ➔ `Khám & Chỉ định cận lâm sàng (HIS)` ➔ `Thực hiện Xét nghiệm / Chẩn đoán hình ảnh (LIS / PACS)` ➔ `Trả kết quả về Bệnh án điện tử (EMR)` ➔ `Thanh toán viện phí (HIS)`
+## Cấu trúc các bảng chính
+Mô phỏng 4 bảng dữ liệu cơ bản trong một lượt khám bệnh:
+- `BENH_NHAN`: Thông tin hành chính (Mã BN, họ tên, năm sinh, giới tính, số thẻ BHYT).
+- `HO_SO_KHAM`: Lưu từng lần bệnh nhân vào khám (Mã HS, mã BN, ngày khám, khoa khám, trạng thái).
+- `CHI_DINH_DV`: Các dịch vụ bác sĩ kê như xét nghiệm, chụp X-quang (ID chỉ định, mã HS, tên dịch vụ, đơn giá, trạng thái thực hiện).
+- `HOA_DON`: Thông tin thu viện phí (Mã HĐ, mã HS, tổng tiền, trạng thái thanh toán).
 
-## 3. Cấu trúc 4 bảng dữ liệu cốt lõi
-* **`BENH_NHAN`**: Lưu trữ thông tin hành chính gốc của bệnh nhân (`MA_BN`, `HO_TEN`, `NAM_SINH`, `GIOI_TINH`, `SO_THE_BHYT`).
-* **`HO_SO_KHAM`**: Quản lý từng lượt bệnh nhân đến khám (`MA_HS`, `MA_BN`, `NGAY_KHAM`, `MA_KHOA`, `TRANG_THAI`).
-* **`CHI_DINH_DV`**: Lưu danh sách dịch vụ cận lâm sàng bác sĩ chỉ định (`ID_CD`, `MA_HS`, `MA_DICH_VU`, `TEN_DICH_VU`, `DON_GIA`, `TRANG_THAI_THUC_HIEN`).
-* **`HOA_DON`**: Quản lý thông tin thanh toán viện phí (`MA_HD`, `MA_HS`, `TONG_TIEN`, `TRANG_THAI_TT`).
-
-## 4. Danh sách kịch bản SQL thực hành
-* **`01_tao_bang_va_du_lieu_mau.sql`**: Khởi tạo cấu trúc 4 bảng với đầy đủ Khóa chính (Primary Key), Khóa ngoại (Foreign Key) và dữ liệu mẫu.
-* **`02_truy_van_xu_ly_su_co.sql`**:
-  * Truy vấn đa bảng (`INNER JOIN`, `LEFT JOIN`) phát hiện hồ sơ bị kẹt trạng thái kết quả hoặc thiếu hóa đơn.
-  * Thống kê lượt khám theo khoa và đối soát hóa đơn trùng lặp (`GROUP BY`, `HAVING`, `COUNT`, `SUM`).
-  * Quy trình cập nhật dữ liệu an toàn (`SELECT` kiểm tra trước ➔ `UPDATE` theo khóa chính) xử lý sự cố vận hành.
+## Nội dung các file trong repo
+- `01_tao_bang_va_du_lieu_mau.sql`: Code tạo 4 bảng kèm khóa chính, khóa ngoại và dữ liệu test.
+- `02_truy_van_xu_ly_su_co.sql`: Tổng hợp các câu lệnh SQL hay dùng khi hỗ trợ vận hành phần mềm:
+  - Dùng `INNER JOIN`, `LEFT JOIN` để tìm bệnh nhân bị kẹt kết quả xét nghiệm hoặc chưa tạo hóa đơn.
+  - Dùng `GROUP BY`, `HAVING`, `COUNT`, `SUM` để kiểm tra hóa đơn bị xuất trùng 2 lần và cộng doanh thu cuối ngày.
+  - Thực hành quy trình sửa lỗi dữ liệu an toàn (`SELECT` kiểm tra đúng ID trước khi chạy `UPDATE`).
